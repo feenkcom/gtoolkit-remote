@@ -31,7 +31,7 @@ GtPhlowTextDecoration >> = anObject [
 		ifFalse: [ ^ false ].
 		
 	^ color = anObject color
-		and: [ styleName = anObject styleName
+		and: [ (styleName sameContentAs: anObject styleName)
 				and: [ thickness = anObject thickness 
 					and: [ typeNames = anObject typeNames ]  ] ]
 ]
