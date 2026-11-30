@@ -38,7 +38,8 @@ GtPhlowFontWeightAttribute >> asDictionaryForExport [
 
 { #category : #comparing }
 GtPhlowFontWeightAttribute >> equals: anAnotherAttribute [
-	^ self weight = anAnotherAttribute weight
+	"The weight comes back from a remote side as a String (MessagePack): compare by content"
+	^ self weight sameContentAs: anAnotherAttribute weight
 ]
 
 { #category : #comparing }
