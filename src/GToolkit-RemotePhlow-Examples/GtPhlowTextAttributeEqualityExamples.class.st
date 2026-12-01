@@ -4,9 +4,7 @@ I show that remote Phlow text attributes are equal to the ones that come back fr
 Class {
 	#name : #GtPhlowTextAttributeEqualityExamples,
 	#superclass : #Object,
-	#traits : 'TAssertable',
-	#classTraits : 'TAssertable classTrait',
-	#category : #'GToolkit-RemotePhlow-Text-Examples'
+	#category : #'GToolkit-RemotePhlow-Examples'
 }
 
 { #category : #examples }
