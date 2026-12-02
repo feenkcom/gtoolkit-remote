@@ -72,7 +72,7 @@ GtPhlowColor >> = anObject [
 		self green = anObject green and: [
 			self blue = anObject blue and: [
 				self alpha = anObject alpha and: [
-					self name = anObject name ] ] ] ]
+					self name sameContentAs: anObject name ] ] ] ]
 ]
 
 { #category : #accessing }
@@ -114,12 +114,13 @@ GtPhlowColor >> green [
 
 { #category : #comparing }
 GtPhlowColor >> hash [
+	"The name is hashed as a String: = compares it by content, and in GemStone a String and a Symbol have different hashes"
 
 	^ self red hash 
 		bitXor: (self green hash 
 		bitXor: (self blue hash 
 		bitXor: (self alpha hash 
-		bitXor: self name hash )))
+		bitXor: (self name isString ifTrue: [ self name asString ] ifFalse: [ self name ]) hash )))
 ]
 
 { #category : #testing }

@@ -54,14 +54,16 @@ GtPhlowFontEmphasisAttribute >> emphasis: anObject [
 
 { #category : #comparing }
 GtPhlowFontEmphasisAttribute >> equals: anAnotherAttribute [
-	^ self emphasis = anAnotherAttribute emphasis
+	"The emphasis comes back from a remote side as a String (MessagePack): compare by content"
+	^ self emphasis sameContentAs: anAnotherAttribute emphasis
 ]
 
 { #category : #comparing }
 GtPhlowFontEmphasisAttribute >> hash [
-	"Answer an integer value that is related to the identity of the receiver."
+	"Answer an integer value that is related to the identity of the receiver.
+	The emphasis is hashed as a String: #equals: compares it by content, and in GemStone a String and a Symbol have different hashes"
 
-	^ super hash bitXor: self emphasis hash
+	^ super hash bitXor: (self emphasis isString ifTrue: [ self emphasis asString ] ifFalse: [ self emphasis ]) hash
 ]
 
 { #category : #initialization }
