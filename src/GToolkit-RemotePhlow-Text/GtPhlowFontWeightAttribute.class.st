@@ -44,9 +44,10 @@ GtPhlowFontWeightAttribute >> equals: anAnotherAttribute [
 
 { #category : #comparing }
 GtPhlowFontWeightAttribute >> hash [
-	"Answer an integer value that is related to the identity of the receiver."
+	"Answer an integer value that is related to the identity of the receiver.
+	The weight is hashed as a String: #equals: compares it by content, and in GemStone a String and a Symbol have different hashes"
 
-	^ super hash bitXor: self weight hash
+	^ super hash bitXor: (self weight isString ifTrue: [ self weight asString ] ifFalse: [ self weight ]) hash
 ]
 
 { #category : #initialization }

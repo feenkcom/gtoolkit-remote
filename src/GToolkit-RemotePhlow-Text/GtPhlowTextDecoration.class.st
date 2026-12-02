@@ -33,7 +33,7 @@ GtPhlowTextDecoration >> = anObject [
 	^ color = anObject color
 		and: [ (styleName sameContentAs: anObject styleName)
 				and: [ thickness = anObject thickness 
-					and: [ typeNames = anObject typeNames ]  ] ]
+					and: [ typeNames sameContentAs: anObject typeNames ]  ] ]
 ]
 
 { #category : #styling }
@@ -110,10 +110,11 @@ GtPhlowTextDecoration >> gtPreviewFor: aView [
 
 { #category : #comparing }
 GtPhlowTextDecoration >> hash [
-	"Answer an integer value that is related to the identity of the receiver."
+	"Answer an integer value that is related to the identity of the receiver.
+	The style name is hashed as a String: = compares it by content, and in GemStone a String and a Symbol have different hashes"
 
 	^ color hash
-		bitXor: (styleName hash 
+		bitXor: ((styleName isString ifTrue: [ styleName asString ] ifFalse: [ styleName ]) hash 
 			bitXor: (thickness hash 
 				bitXor: typeNames hash))
 ]

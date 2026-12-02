@@ -22,7 +22,7 @@ GtPhlowNamedIconStencil >> = anObject [
 	self class = anObject class
 		ifFalse: [ ^ false ].
 		
-	^ self iconName = anObject iconName
+	^ self iconName sameContentAs: anObject iconName
 ]
 
 { #category : #converting }
@@ -34,9 +34,10 @@ GtPhlowNamedIconStencil >> asDictionaryForExport [
 
 { #category : #comparing }
 GtPhlowNamedIconStencil >> hash [
-	"Answer an integer value that is related to the identity of the receiver."
+	"Answer an integer value that is related to the identity of the receiver.
+	The icon name is hashed as a String: = compares it by content, and in GemStone a String and a Symbol have different hashes"
 
-	^ self iconName hash
+	^ (self iconName isString ifTrue: [ self iconName asString ] ifFalse: [ self iconName ]) hash
 ]
 
 { #category : #accessing }
