@@ -33,7 +33,7 @@ GtExampleResultSimplifiedFailureValue >> asGtExampleResultPreviewElementFor: anE
 { #category : #'api - accessing' }
 GtExampleResultSimplifiedFailureValue >> color [
 
-	^ Color fromHexString: #ffd666
+	^ BlTheme default status failureBackgroundColor
 ]
 
 { #category : #accessing }

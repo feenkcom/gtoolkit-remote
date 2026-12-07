@@ -41,7 +41,7 @@ GtExampleResultSimplifiedSuccessValue >> asGtSimplifiedExampleResultValue [
 { #category : #'api - accessing' }
 GtExampleResultSimplifiedSuccessValue >> color [
 
-	^ Color fromHexString: #'95de64'
+	^ BlTheme default status successBackgroundColor
 ]
 
 { #category : #accessing }
