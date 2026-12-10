@@ -1,7 +1,7 @@
 {
 	"repositories" : {
 		"github://feenkcom/gtoolkit-examples/src" : "v0.8.160",
-		"github://feenkcom/gtoolkit-phlow/src" : "v0.9.256",
+		"github://feenkcom/gtoolkit-phlow/src" : "v0.9.257",
 		"github://feenkcom/PharoLink/src" : "v0.8.562"
 	}
 }
