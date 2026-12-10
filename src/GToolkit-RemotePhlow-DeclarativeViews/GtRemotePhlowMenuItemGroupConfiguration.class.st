@@ -106,6 +106,11 @@ GtRemotePhlowMenuItemGroupConfiguration >> initializeFromJSONDictionary: aDictio
 	self priority: (aDictionary at: 'priority').
 ]
 
+{ #category : #testing }
+GtRemotePhlowMenuItemGroupConfiguration >> isPhlowMenuItemGroupConfiguration [
+	^ true
+]
+
 { #category : #accessing }
 GtRemotePhlowMenuItemGroupConfiguration >> name [
 	^ name
