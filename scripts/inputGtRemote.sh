@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 ### Load gtoolkit-remote from .gs files into a standard stone
 ### Exits with 0 if success, 1 if failed
 
