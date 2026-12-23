@@ -33,12 +33,6 @@ GtExampleResultSimplifiedNestedErrorValue >> asGtSimplifiedExampleResultValue [
 	^ self
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultSimplifiedNestedErrorValue >> color [
-
-	^ BlTheme default status errorBackgroundColor
-]
-
 { #category : #accessing }
 GtExampleResultSimplifiedNestedErrorValue >> description [
 

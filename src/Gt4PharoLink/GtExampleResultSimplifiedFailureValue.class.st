@@ -30,12 +30,6 @@ GtExampleResultSimplifiedFailureValue >> asGtExampleResultPreviewElementFor: anE
 		  example: anExample
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultSimplifiedFailureValue >> color [
-
-	^ BlTheme default status failureBackgroundColor
-]
-
 { #category : #accessing }
 GtExampleResultSimplifiedFailureValue >> description [
 
