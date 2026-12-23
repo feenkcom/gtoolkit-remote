@@ -39,6 +39,14 @@ GtExampleResultSimplifiedSuccessValue >> asGtSimplifiedExampleResultValue [
 ]
 
 { #category : #accessing }
+GtExampleResultSimplifiedSuccessValue >> color [
+
+	"Return a color that represents a result value, e.g., green, yellow, or red color"
+
+	^ BlTheme default status successBackgroundColor
+]
+
+{ #category : #accessing }
 GtExampleResultSimplifiedSuccessValue >> description [
 
 	^ description

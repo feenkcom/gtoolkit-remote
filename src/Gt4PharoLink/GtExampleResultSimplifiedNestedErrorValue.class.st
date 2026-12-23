@@ -34,6 +34,14 @@ GtExampleResultSimplifiedNestedErrorValue >> asGtSimplifiedExampleResultValue [
 ]
 
 { #category : #accessing }
+GtExampleResultSimplifiedNestedErrorValue >> color [
+
+	"Return a color that represents a result value, e.g., green, yellow, or red color"
+
+	^ BlTheme default status errorBackgroundColor
+]
+
+{ #category : #accessing }
 GtExampleResultSimplifiedNestedErrorValue >> description [
 
 	^ description

@@ -31,6 +31,14 @@ GtExampleResultSimplifiedFailureValue >> asGtExampleResultPreviewElementFor: anE
 ]
 
 { #category : #accessing }
+GtExampleResultSimplifiedFailureValue >> color [
+
+	"Return a color that represents a result value, e.g., green, yellow, or red color"
+
+	^ BlTheme default status failureBackgroundColor
+]
+
+{ #category : #accessing }
 GtExampleResultSimplifiedFailureValue >> description [
 
 	^ description
