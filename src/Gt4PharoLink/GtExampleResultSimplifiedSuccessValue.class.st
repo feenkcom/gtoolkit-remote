@@ -60,16 +60,15 @@ GtExampleResultSimplifiedSuccessValue >> description: aString [
 	description := aString
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultSimplifiedSuccessValue >> iconForm [
-
-	^ ThemeIcons current iconNamed: #testGreen
-]
-
 { #category : #'api - testing' }
 GtExampleResultSimplifiedSuccessValue >> isSuccess [
 
 	^ true
+]
+
+{ #category : #'as yet unclassified' }
+GtExampleResultSimplifiedSuccessValue >> statusIconColor [
+	^ BlTheme default status successBorderColor
 ]
 
 { #category : #'api - accessing' }

@@ -52,16 +52,15 @@ GtExampleResultSimplifiedFailureValue >> description: aString [
 	description := aString
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultSimplifiedFailureValue >> iconForm [
-
-	^ ThemeIcons current iconNamed: #testYellow
-]
-
 { #category : #'api - testing' }
 GtExampleResultSimplifiedFailureValue >> isFailure [
 
 	^ true
+]
+
+{ #category : #'as yet unclassified' }
+GtExampleResultSimplifiedFailureValue >> statusIconColor [
+	^ BlTheme default status failureBorderColor
 ]
 
 { #category : #'api - accessing' }
