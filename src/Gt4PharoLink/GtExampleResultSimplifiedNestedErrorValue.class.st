@@ -55,16 +55,15 @@ GtExampleResultSimplifiedNestedErrorValue >> description: aString [
 	description := aString
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultSimplifiedNestedErrorValue >> iconForm [
-
-	^ ThemeIcons current iconNamed: #testYellow
-]
-
 { #category : #'api - testing' }
 GtExampleResultSimplifiedNestedErrorValue >> isError [
 
 	^ true
+]
+
+{ #category : #'as yet unclassified' }
+GtExampleResultSimplifiedNestedErrorValue >> statusIconColor [
+	^ BlTheme default status errorBorderColor
 ]
 
 { #category : #'api - accessing' }
