@@ -15,10 +15,10 @@ BaselineOfGToolkitRemote >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitPhlow' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.278/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.279/src' ].
 		spec
 			baseline: 'GToolkitExamplesCommandLine' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.166/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.167/src' ].
 
 		spec package: 'GToolkit-RemotePhlow-DeclarativeSpecification'.
 		spec package: 'GToolkit-RemotePhlow-Text'.
