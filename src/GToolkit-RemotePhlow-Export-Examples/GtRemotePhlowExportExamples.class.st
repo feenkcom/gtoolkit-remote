@@ -1,5 +1,5 @@
 "
-I show how the views of Remote Phlow are exported: the remote views of each kind, and the picture and web browser views that local view methods build.
+I show how the views of Remote Phlow are exported: the remote views of each kind and their export declarations, and the picture and web browser views that local view methods build, with each kind of web content.
 "
 Class {
 	#name : #GtRemotePhlowExportExamples,
