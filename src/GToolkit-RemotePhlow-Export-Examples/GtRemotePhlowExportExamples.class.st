@@ -154,15 +154,12 @@ GtRemotePhlowExportExamples >> localPicture [
 { #category : #examples }
 GtRemotePhlowExportExamples >> localWebBrowser [
 	<gtExample>
-	| view picture |
-	view := GtRemotePhlowWebBrowserViewTestObject new
-				gtWebBrowserFor: GtPhlowView empty.
+	| view text |
+	view := self webBrowserViewOf: #gtWebBrowserFor:.
 	self assert: view class equals: GtRemotePhlowWebBrowserView.
-	picture := self exportedViewOfView: view.
-	self assert: picture isPicture.
-	self assert: picture view exportRenderingView class
-		equals: GtPhlowExplicitView.
-	^picture
+	text := self exportedViewOfView: view.
+	self assert: text string equals: '<h1>Web browser</h1>'.
+	^text
 ]
 
 { #category : #examples }
@@ -176,6 +173,18 @@ GtRemotePhlowExportExamples >> locallyForwardedPicture [
 	self assert: picture isPicture.
 	self assert: picture view class equals: GtPhlowExplicitView.
 	^picture
+]
+
+{ #category : #examples }
+GtRemotePhlowExportExamples >> locallyForwardedWebBrowser [
+	"A local forward view gets the web browser view already turned into the local view GT shows, whose stencil keeps the content"
+	<gtExample>
+	| text |
+	text := self exportedViewOfView: ((GtPhlowView empty forward)
+						object: [GtRemotePhlowWebBrowserViewTestObject new];
+						view: #gtWebBrowserFor:).
+	self assert: text string equals: '<h1>Web browser</h1>'.
+	^text
 ]
 
 { #category : #examples }
@@ -257,4 +266,58 @@ GtRemotePhlowExportExamples >> tree [
 	self assert: (self stringsOf: tree roots second children)
 		equals: #('1 number').
 	^tree
+]
+
+{ #category : #examples }
+GtRemotePhlowExportExamples >> webBrowserBytes [
+	"A web browser view that shows bytes is exported as a picture"
+	<gtExample>
+	| picture |
+	picture := self
+				exportedViewOfView: (self webBrowserViewOf: #gtWebBrowserPngFor:).
+	self assert: picture isPicture.
+	self assert: picture reason equals: 'its web content is not text'.
+	^picture
+]
+
+{ #category : #examples }
+GtRemotePhlowExportExamples >> webBrowserError [
+	"A web browser view whose content fails is exported as a picture of the error that GT shows"
+	<gtExample>
+	| picture |
+	picture := self
+				exportedViewOfView: (GtRemotePhlowWebBrowserViewErrorTestObject new
+						gtWebBrowserFor: GtPhlowView empty).
+	self assert: picture isPicture.
+	self assert: picture view computePhlowStencil class
+		equals: GtPhlowErrorStencil.
+	^picture
+]
+
+{ #category : #examples }
+GtRemotePhlowExportExamples >> webBrowserText [
+	"A web browser view that shows a text is exported as that text"
+	<gtExample>
+	| text |
+	text := self
+				exportedViewOfView: (GtPhlowView empty webBrowser textual: ['plain text']).
+	self assert: text string equals: 'plain text'.
+	^text
+]
+
+{ #category : #examples }
+GtRemotePhlowExportExamples >> webBrowserUrl [
+	"A web browser view that shows a URL is exported as the text of the URL"
+	<gtExample>
+	| text |
+	text := self
+				exportedViewOfView: (self webBrowserViewOf: #gtWebBrowserUrlFor:).
+	self assert: text string equals: 'https://example.com'.
+	^text
+]
+
+{ #category : #fixtures }
+GtRemotePhlowExportExamples >> webBrowserViewOf: aSelector [
+	^GtRemotePhlowWebBrowserViewTestObject new perform: aSelector
+		with: GtPhlowView empty
 ]
