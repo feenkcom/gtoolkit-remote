@@ -15,7 +15,7 @@ BaselineOfGToolkitRemote >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitPhlow' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.280/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.281/src' ].
 		spec
 			baseline: 'GToolkitExamplesCommandLine' with: [
 				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.168/src' ].
@@ -48,6 +48,10 @@ BaselineOfGToolkitRemote >> baseline: spec [
 			spec requires: #(#GToolkitExamplesCommandLine #GToolkitPhlow #'GToolkit-RemotePhlow-DeclarativeActions' #'GToolkit-RemotePhlow-DeclarativeViews-GTSpecific' #'GToolkit-RemotePhlow-PhlowActions' #'GToolkit-RemotePhlow-PhlowViews' #'GToolkit-RemotePhlow-Examples') ].
 		spec package: 'GToolkit-RemoteGt-Examples' with: [
 			spec requires: #(#'GToolkit-RemoteGt') ].
+		spec package: 'GToolkit-RemotePhlow-Export' with: [
+			spec requires: #(#'GToolkit-RemoteGt') ].
+		spec package: 'GToolkit-RemotePhlow-Export-Examples' with: [
+			spec requires: #(#'GToolkit-RemotePhlow-Export' #'GToolkit-RemotePhlow-Examples') ].
 		spec package: 'GToolkit-RemoteGt-Icons' with: [
 			spec requires: #(#'GToolkit-RemoteGt' #'GToolkit-RemotePhlow-DeclarativeActions') ].
 		spec package: 'GToolkit-RemoteGt-Lepiter' with: [
