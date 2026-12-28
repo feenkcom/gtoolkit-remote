@@ -32,7 +32,8 @@ Class {
 		'priority',
 		'definingSelector',
 		'definingClass',
-		'phlowActions'
+		'phlowActions',
+		'properties'
 	],
 	#category : #'GToolkit-RemotePhlow-PhlowViews'
 }
@@ -198,6 +199,12 @@ GtRemotePhlowView >> configureMainActionsSpecificationsOn: aViewSpecification [
 			each asGtDeclarativeAction ]) asArray
 ]
 
+{ #category : #'api - properties' }
+GtRemotePhlowView >> copyPropertiesTo: aPhlowView [
+	self properties
+		keysAndValuesDo: [:aPropertyName :aValue | aPhlowView propertyAt: aPropertyName put: aValue]
+]
+
 { #category : #copying }
 GtRemotePhlowView >> copyTransformationFrom: aSendBlock [
 	"Do nothing by default. This is a callback used by forward views that define #send: to still work in case the view that we forward to does not support #send:"
@@ -305,6 +312,21 @@ GtRemotePhlowView >> priority [
 { #category : #accessing }
 GtRemotePhlowView >> priority: anObject [
 	priority := anObject
+]
+
+{ #category : #'api - properties' }
+GtRemotePhlowView >> properties [
+	^properties ifNil: [properties := Dictionary new]
+]
+
+{ #category : #'api - properties' }
+GtRemotePhlowView >> propertyAt: aPropertyName ifAbsent: anAbsentBlock [
+	^self properties at: aPropertyName ifAbsent: anAbsentBlock
+]
+
+{ #category : #'api - properties' }
+GtRemotePhlowView >> propertyAt: aPropertyName put: aValue [
+	^self properties at: aPropertyName put: aValue
 ]
 
 { #category : #accessing }
